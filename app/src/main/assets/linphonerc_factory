@@ -53,4 +53,12 @@ lime_update_threshold=86400
 [alerts]
 alerts_enabled=1
 
+# KB Phone defaults. Accounts come from remote provisioning (QR / linphone-config: link),
+# so domains and the push gateway are never baked into the app.
+[ui]
+assistant_hide_create_account=1
+[app]
+default_domain=
+push_notification_domains=
+
 ## End of factory rc
