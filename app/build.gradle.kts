@@ -14,7 +14,8 @@ plugins {
     alias(libs.plugins.navigation)
 }
 
-val packageName = "org.linphone"
+// KB Phone: own application ID (code namespace stays org.linphone to keep upstream merges small)
+val packageName = "nl.kbcomputers.phone"
 val useDifferentPackageNameForDebugBuild = false
 
 val sdkPath = providers.gradleProperty("LinphoneSdkBuildDir").get()
@@ -102,6 +103,9 @@ android {
     namespace = "org.linphone"
     compileSdk = 37 // Android 17 (Cinnamon Bun)
 
+    // KB Phone ships EN/NL/DE only
+    androidResources.localeFilters += listOf("en", "nl", "de")
+
     defaultConfig {
         applicationId = packageName
         minSdk = 28 // Android 9 (Pie)
@@ -122,7 +126,7 @@ android {
         variant.outputs
             .map { it as com.android.build.gradle.internal.api.BaseVariantOutputImpl }
             .forEach { output ->
-                output.outputFileName = "linphone-android-${variant.buildType.name}-$gitVersion.apk"
+                output.outputFileName = "kbphone-android-${variant.buildType.name}-$gitVersion.apk"
             }
     }
 

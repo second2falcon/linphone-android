@@ -255,6 +255,13 @@
                     app:layout_constraintTop_toTopOf="@id/login"
                     app:layout_constraintBottom_toBottomOf="@id/login"/>
 
+                <!-- KB Phone: hide the sip.linphone.org login form, accounts come from QR / provisioning -->
+                <androidx.constraintlayout.widget.Group
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="@{viewModel.hideCreateAccount ? View.GONE : View.VISIBLE}"
+                    app:constraint_referenced_ids="sip_identity_label,sip_identity,password_label,password,eye,login,forgotten_password" />
+
                 <androidx.appcompat.widget.AppCompatTextView
                     style="@style/secondary_button_label_style"
                     android:id="@+id/scan_qr_code"
