@@ -1,0 +1,26 @@
+# KB Phone: build an unsigned-by-us debug APK on every push (download from the run's artifacts).
+name: KB Phone debug APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      # ponytail: upstream google-services.json is for org.linphone and breaks our app ID.
+      # Removing it disables FCM push; drop this step once KB's own Firebase file is a CI secret.
+      - run: rm -f app/google-services.json
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - run: ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kbphone-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
